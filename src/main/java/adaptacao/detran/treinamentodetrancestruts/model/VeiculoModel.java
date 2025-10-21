@@ -1,0 +1,51 @@
+package adaptacao.detran.treinamentodetrancestruts.model;
+
+public class VeiculoModel {
+
+    private Long id;
+    private String placa;
+    private String renavam;
+    private ProprietarioModel proprietario;
+
+    public VeiculoModel() {
+    }
+
+    public VeiculoModel(Long id, String placa, String renavam, ProprietarioModel proprietario) {
+        this.id = id;
+        this.placa = placa;
+        this.renavam = renavam;
+        this.proprietario = proprietario;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getPlaca() {
+        return placa;
+    }
+
+    public void setPlaca(String placa) {
+        this.placa = placa;
+    }
+
+    public String getRenavam() {
+        return renavam;
+    }
+
+    public void setRenavam(String renavam) {
+        this.renavam = renavam;
+    }
+
+    public ProprietarioModel getProprietario() {
+        return proprietario;
+    }
+
+    public void setProprietario(ProprietarioModel proprietario) {
+        this.proprietario = proprietario;
+    }
+}

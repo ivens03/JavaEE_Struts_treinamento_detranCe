@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE struts-config PUBLIC
+        "-//Apache Software Foundation//DTD Struts Configuration 1.2//EN"
+        "http://jakarta.apache.org/struts/dtds/struts-config_1_2.dtd">
+
+<struts-config>
+
+    <form-beans>
+        <form-bean name="veiculoForm" type="adaptacao.detran.treinamentodetrancestruts.action.VeiculoForm"/>
+        <form-bean name="proprietarioForm" type="adaptacao.detran.treinamentodetrancestruts.action.ProprietarioForm"/>
+    </form-beans>
+
+    <global-forwards>
+        <forward name="redirectToHome" path="/veiculo.do?method=list" redirect="true"/>
+        <forward name="redirectToProprietarioList" path="/proprietario.do?method=list" redirect="true"/>
+    </global-forwards>
+
+    <action-mappings>
+
+        <action path="/veiculo"
+                type="adaptacao.detran.treinamentodetrancestruts.action.VeiculoAction"
+                name="veiculoForm"
+                scope="request"
+                parameter="method">
+            <forward name="listVeiculos" path="/veiculoList.jsp"/>
+            <forward name="formVeiculo" path="/veiculoForm.jsp"/>
+        </action>
+
+        <action path="/proprietario"
+                type="adaptacao.detran.treinamentodetrancestruts.action.ProprietarioAction"
+                name="proprietarioForm"
+                scope="request"
+                parameter="method">
+            <forward name="listProprietarios" path="/proprietarioList.jsp"/>
+            <forward name="formProprietario" path="/proprietarioForm.jsp"/>
+        </action>
+
+        <action path="/index" forward="/index.jsp"/>
+
+        <action path="/hello-servlet" forward="/ConexaoDB"/>
+
+    </action-mappings>
+
+    <message-resources parameter="ApplicationResources"/>
+
+</struts-config>
